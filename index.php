@@ -1,5 +1,12 @@
 <?php
 
+session_start();
+
+if(!isset($_SESSION['formateur_id'])){
+    header('Location: /login/login.php');
+    exit;
+}
+
 require __DIR__ . '/config/database.php';
 
 $topQeury = 'SELECT a.nom, a.prenom, p.note 
@@ -74,6 +81,7 @@ $notemyn = $pdo->query('SELECT ROUND(AVG(note), 2) FROM presentations')->fetchCo
             <a href="sujets/index.php">Sujets</a>
             <a href="apprenants/index.php">Apprenants</a>
             <a href="presentations/index.php">Présentations</a>
+            <button id='logout'>Deconnexion</button>
         </nav>
     </div>
 </header>

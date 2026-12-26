@@ -44,6 +44,15 @@ CREATE TABLE presentations (
 );
 
 
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    formateur_id INT UNIQUE NOT NULL,
+    password VARCHAR(250) NOT NULL,
+    Foreign Key (formateur_id) REFERENCES formateurs(id)
+    ON DELETE CASCADE
+);
+
+
 INSERT INTO formateurs (nom, prenom, email) VALUES
 ('Hakkache', 'Hamza', 'hamza@gmail.com'),
 ('Alaoui', 'Youssef', 'youssef@gmail.com'),

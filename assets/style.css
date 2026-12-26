@@ -55,6 +55,20 @@ a:hover { color: var(--primary-dark); }
   font-weight: 600;
   font-size: 0.95rem;
 }
+#logout {
+    display: inline-block;
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 100px ;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#logout:hover {
+    background-color: #b91c1c;
+}
 .nav a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 
 /* ---------- Page ---------- */
