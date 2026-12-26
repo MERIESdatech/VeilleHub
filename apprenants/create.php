@@ -1,3 +1,41 @@
+<?php
+require __DIR__ .'/../config/database.php';
+
+if(isset($_POST['ajouter'])){
+
+$nom = $_POST['nom'];
+$prenom = $_POST['prenom'];
+$email = $_POST['email'];
+$classe = $_POST['classe'];
+
+$sql = 'INSERT INTO apprenants (  nom, prenom, email, classe)
+values (?,?,?,?)';
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([
+    $nom,
+    $prenom,
+    $email,
+    $classe
+]);
+
+
+if($stmt->rowCount()>0){
+    header('Location: index.php?error=created');
+    exit;
+}
+header('Location: index.php');
+exit;
+
+
+}
+
+
+
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,12 +48,12 @@
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
-            <a href="../sujets/index.html">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -26,7 +64,7 @@
         <h1>Ajouter un apprenant</h1>
         <p class="subtitle">Inscrire un apprenant dans VeilleHub.</p>
     </div>
-    <a class="btn btn-light" href="../apprenants/index.html">← Retour à la liste</a>
+    <a class="btn btn-light" href="../apprenants/index.php">← Retour à la liste</a>
 </div>
 
 <!-- Message d'erreur -->
@@ -62,8 +100,8 @@
         </div>
 
         <div class="form-actions">
-            <button class="btn" type="submit">Enregistrer</button>
-            <a class="btn btn-light" href="../apprenants/index.html">Annuler</a>
+            <button class="btn" type="submit" name="ajouter" value="1">Enregistrer</button>
+            <a class="btn btn-light" href="../apprenants/index.php">Annuler</a>
         </div>
     </form>
 </section>

@@ -1,3 +1,49 @@
+<?php
+require __DIR__ .'/../config/database.php';
+
+$apprenants = $pdo->query("SELECT id, nom, prenom FROM apprenants")->fetchAll();
+$sujets = $pdo->query("SELECT id, titre FROM sujets")->fetchAll();
+
+if(isset($_POST['ajouter'])){
+
+$apprenant_id = $_POST['apprenant_id'];
+$sujet_id = $_POST['sujet_id'];
+$date_presentation = $_POST['date_presentation'];
+
+$sql = 'INSERT INTO presentations (apprenant_id, sujet_id, date_presentation)
+values (?,?,?)';
+
+$stmt = $pdo->prepare($sql);
+
+$stmt->execute([
+    $apprenant_id,
+    $sujet_id,
+    $date_presentation
+
+
+
+]);
+if($stmt->rowCount()>0){
+    header('Location: index.php?succes=created');
+    exit;
+}
+
+
+header('Location: index.php');
+exit;
+
+
+
+
+
+
+}
+
+
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,12 +56,12 @@
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
-            <a href="../sujets/index.html">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -26,7 +72,7 @@
         <h1>Planifier une présentation</h1>
         <p class="subtitle">Choisir un apprenant, un sujet et une date.</p>
     </div>
-    <a class="btn btn-light" href="../presentations/index.html">← Retour à la liste</a>
+    <a class="btn btn-light" href="../presentations/index.php">← Retour à la liste</a>
 </div>
 
 <!-- Message d'erreur -->
@@ -45,16 +91,22 @@
                 <label for="apprenant_id">Apprenant</label>
                 <select id="apprenant_id" name="apprenant_id">
                     <option value="">— Choisir un apprenant —</option>
-                    <option value="1">Salma Idrissi</option>
-                    <option value="2">Yassine Amrani</option>
+                    <?php foreach ($apprenants as $apprenant): ?>
+                    <option value="<?= $apprenant['id'] ?>">
+                     <?= htmlspecialchars($apprenant['nom'] . ' ' . $apprenant['prenom']) ?>
+                    </option>
+                    <?php endforeach; ?>
                 </select>
             </div>
             <div>
                 <label for="sujet_id">Sujet</label>
                 <select id="sujet_id" name="sujet_id">
                     <option value="">— Choisir un sujet —</option>
-                    <option value="1">Docker pour les débutants</option>
-                    <option value="2">Les jointures SQL</option>
+                       <?php foreach ($sujets as $sujet): ?>
+                    <option value="<?=$sujet['id']?>">
+                        <?= htmlspecialchars($sujet['titre'] )?>
+                    </option>
+                     <?php endforeach; ?>
                 </select>
             </div>
         </div>
@@ -65,8 +117,8 @@
         </div>
 
         <div class="form-actions">
-            <button class="btn" type="submit">Planifier</button>
-            <a class="btn btn-light" href="../presentations/index.html">Annuler</a>
+            <button class="btn" type="submit" name="ajouter" value="1">Planifier</button>
+            <a class="btn btn-light" href="../presentations/index.php">Annuler</a>
         </div>
     </form>
 </section>
